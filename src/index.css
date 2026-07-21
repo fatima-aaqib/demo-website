@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-inter: Inter, sans-serif;
+  --font-poppins: Poppins, sans-serif;
+  --color-primary: #16a34a;
+  --color-black: #111111;
+  --color-bg: #F7F8F6;
+  --color-white: #FFFFFF;
+}
+
+* { font-family: 'Inter', sans-serif; }
+.font-poppins { font-family: 'Poppins', sans-serif; }
+
+@keyframes fadeUp {
+  0% { opacity:0; transform:translateY(24px); }
+  100% { opacity:1; transform:translateY(0); }
+}
+@keyframes blurReveal {
+  0% { opacity:0; transform:translateY(20px); filter:blur(10px); }
+  100% { opacity:1; transform:translateY(0); filter:blur(0); }
+}
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-14px); }
+}
+
+.anim { opacity:0; animation-fill-mode:forwards; animation-timing-function:cubic-bezier(0.16,1,0.3,1); }
+.anim-fade { animation-name:fadeUp; animation-duration:0.9s; }
+.anim-reveal { animation-name:blurReveal; animation-duration:1s; }
+.anim-float { animation:float 4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim, .anim-float { animation:none; opacity:1; }
+}
+
+html, body { margin:0; padding:0; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; background:#F7F8F6; color:#111111; }
+img { max-width:100%; height:auto; display:block; }
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee { display:flex; gap:3rem; animation: marquee 20s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
